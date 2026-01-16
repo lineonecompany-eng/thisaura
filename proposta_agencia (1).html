@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial - THIS AURA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Anonymous Pro', monospace;
+            background: #2a2a2a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .presentation {
+            width: 100%;
+            max-width: 1400px;
+            background: #f5f5f5;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            min-height: 650px;
+            padding: 80px 60px;
+            background: #f5f5f5;
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 2em;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 3px;
+        }
+
+        .logo-text span {
+            color: #6c5ce7;
+        }
+
+        .slide-header h1 {
+            font-size: 3.5em;
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .slide-header h2 {
+            font-size: 2.8em;
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .slide-header p {
+            font-size: 1.3em;
+            color: #555;
+            font-weight: 400;
+        }
+
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 35px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            background: #1a1a1a;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 30px 60px rgba(108, 92, 231, 0.3);
+            border: 3px solid #6c5ce7;
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-15px);
+        }
+
+        .pricing-card.featured .badge {
+            background: #6c5ce7;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.85em;
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            letter-spacing: 1px;
+        }
+
+        .pricing-card h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #1a1a1a;
+        }
+
+        .pricing-card.featured h3 {
+            color: white;
+        }
+
+        .price {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin: 25px 0;
+            color: #1a1a1a;
+            letter-spacing: -2px;
+        }
+
+        .pricing-card.featured .price {
+            color: #6c5ce7;
+        }
+
+        .price-period {
+            font-size: 0.35em;
+            color: #888;
+            font-weight: 400;
+            letter-spacing: 0;
+        }
+
+        .pricing-card.featured .price-period {
+            color: #aaa;
+        }
+
+        .features {
+            list-style: none;
+            margin: 35px 0;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.05em;
+            color: #444;
+            font-weight: 400;
+        }
+
+        .pricing-card.featured .features li {
+            border-bottom: 1px solid #333;
+            color: #ddd;
+        }
+
+        .features li:before {
+            content: "→ ";
+            color: #6c5ce7;
+            font-weight: 700;
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+
+        .cta-button {
+            background: #1a1a1a;
+            color: white;
+            border: 3px solid #1a1a1a;
+            padding: 18px 45px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 25px;
+            font-family: 'Anonymous Pro', monospace;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: #1a1a1a;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured .cta-button {
+            background: #6c5ce7;
+            border-color: #6c5ce7;
+        }
+
+        .pricing-card.featured .cta-button:hover {
+            background: white;
+            color: #6c5ce7;
+            border-color: white;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 40px;
+            background: #1a1a1a;
+        }
+
+        .nav-button {
+            background: white;
+            color: #1a1a1a;
+            border: 3px solid white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Anonymous Pro', monospace;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: transparent;
+            color: white;
+        }
+
+        .nav-button:disabled {
+            background: #444;
+            border-color: #444;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        .slide-indicator {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #555;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: #6c5ce7;
+            width: 40px;
+            border-radius: 7px;
+        }
+
+        .dot:hover:not(.active) {
+            background: #888;
+            border-color: #6c5ce7;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #6c5ce7;
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.15);
+        }
+
+        .service-card h3 {
+            color: #1a1a1a;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .service-card h3::before {
+            content: '→ ';
+            color: #6c5ce7;
+            margin-right: 10px;
+        }
+
+        .service-card p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 50px;
+            padding: 50px;
+            background: #1a1a1a;
+            border-radius: 25px;
+            color: white;
+            border: 3px solid #6c5ce7;
+        }
+
+        .contact-info h3 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #6c5ce7;
+        }
+
+        .contact-info p {
+            font-size: 1.3em;
+            margin: 15px 0;
+            font-weight: 400;
+        }
+
+        .highlight-box {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px auto;
+            max-width: 900px;
+            border: 3px solid #6c5ce7;
+        }
+
+        .highlight-box h3 {
+            color: #1a1a1a;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .highlight-box h3::before {
+            content: '→ ';
+            color: #6c5ce7;
+        }
+
+        .highlight-box p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .presentation {
+                border-radius: 20px;
+            }
+
+            .pricing-container, .services-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .slide {
+                padding: 30px 20px;
+                min-height: 500px;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .logo-text {
+                font-size: 1.5em;
+                letter-spacing: 2px;
+            }
+            
+            .slide-header h1 {
+                font-size: 2em;
+                letter-spacing: 1px;
+            }
+            
+            .slide-header h2 {
+                font-size: 1.8em;
+                letter-spacing: 0.5px;
+            }
+
+            .slide-header p {
+                font-size: 1.1em;
+            }
+
+            .pricing-card {
+                padding: 35px 25px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+                margin: 0;
+            }
+
+            .pricing-card h3 {
+                font-size: 1.6em;
+            }
+
+            .price {
+                font-size: 2.8em;
+            }
+
+            .features li {
+                font-size: 0.95em;
+                padding: 12px 0;
+            }
+
+            .cta-button {
+                padding: 15px 35px;
+                font-size: 1em;
+                width: 100%;
+            }
+
+            .service-card {
+                padding: 30px 25px;
+            }
+
+            .service-card h3 {
+                font-size: 1.4em;
+            }
+
+            .service-card p {
+                font-size: 1em;
+            }
+
+            .highlight-box {
+                padding: 30px 25px;
+                margin: 20px 0;
+            }
+
+            .highlight-box h3 {
+                font-size: 1.5em;
+            }
+
+            .highlight-box p {
+                font-size: 1em;
+            }
+
+            .contact-info {
+                padding: 35px 25px;
+                margin-top: 30px;
+            }
+
+            .contact-info h3 {
+                font-size: 1.8em;
+            }
+
+            .contact-info p {
+                font-size: 1.1em;
+            }
+
+            .navigation {
+                padding: 25px 15px;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .nav-button {
+                padding: 12px 25px;
+                font-size: 0.9em;
+                flex: 1;
+                min-width: 100px;
+            }
+
+            .slide-indicator {
+                width: 100%;
+                justify-content: center;
+                order: -1;
+                margin-bottom: 15px;
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            .dot.active {
+                width: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Capa -->
+        <div class="slide active">
+            <div class="slide-header">
+                <div class="logo-container">
+                    <div class="logo">
+                        <img src="https://i.imgur.com/6zzqNoK.png" alt="THIS AURA Logo">
+                    </div>
+                    <div class="logo-text">THIS <span>AURA</span></div>
+                </div>
+                <h1>proposta comercial</h1>
+                <p style="font-size: 1.5em; margin-top: 30px; color: #1a1a1a; font-weight: 700;">soluções completas em audiovisual e branding</p>
+                <p style="margin-top: 50px; font-size: 1.2em; color: #666;">para pequenas e médias empresas</p>
+            </div>
+            <div style="text-align: center; margin-top: 100px;">
+                <p style="font-size: 1.4em; color: #6c5ce7; font-weight: 700; letter-spacing: 1px;">transforme sua marca em referência no mercado</p>
+                <p style="margin-top: 25px; font-size: 1.15em; color: #555;">com estratégias profissionais de comunicação visual</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Nossos Serviços -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>nossos serviços</h2>
+                <p>tudo que sua empresa precisa para se destacar</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>produção audiovisual</h3>
+                    <p>gravação e edição profissional de vídeos para redes sociais, campanhas publicitárias e conteúdo institucional. formatos vertical e horizontal otimizados para cada plataforma.</p>
+                </div>
+                <div class="service-card">
+                    <h3>cobertura de eventos</h3>
+                    <p>registro completo de eventos corporativos, feiras, lançamentos de produtos e celebrações empresariais com qualidade cinematográfica.</p>
+                </div>
+                <div class="service-card">
+                    <h3>identidade visual</h3>
+                    <p>criação de logotipo, paleta de cores, tipografia e elementos visuais que representam a essência da sua marca de forma única e memorável.</p>
+                </div>
+                <div class="service-card">
+                    <h3>posicionamento de marca</h3>
+                    <p>estratégia completa para definir como sua marca será percebida no mercado, incluindo análise de concorrência e público-alvo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Pacotes e Preços -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>nossos pacotes</h2>
+                <p>escolha a solução ideal para o momento da sua empresa</p>
+            </div>
+            <div class="pricing-container">
+                <!-- Pacote Básico -->
+                <div class="pricing-card">
+                    <h3>essencial</h3>
+                    <div class="price">R$ 2.500<span class="price-period">/mês</span></div>
+                    <ul class="features">
+                        <li>4 vídeos mensais (até 60s)</li>
+                        <li>edição básica e legendas</li>
+                        <li>formatos vertical e horizontal</li>
+                        <li>identidade visual básica</li>
+                        <li>1 logotipo + cartão de visita</li>
+                        <li>2 revisões incluídas</li>
+                        <li>entrega em 7 dias úteis</li>
+                    </ul>
+                    <button class="cta-button">começar agora</button>
+                </div>
+
+                <!-- Pacote Intermediário (DESTAQUE) -->
+                <div class="pricing-card featured">
+                    <div class="badge">MAIS ESCOLHIDO</div>
+                    <h3>profissional</h3>
+                    <div class="price">R$ 5.800<span class="price-period">/mês</span></div>
+                    <ul class="features">
+                        <li>8 vídeos mensais (até 90s)</li>
+                        <li>edição avançada + motion graphics</li>
+                        <li>cobertura de 1 evento/mês</li>
+                        <li>identidade visual completa</li>
+                        <li>manual de marca digital</li>
+                        <li>estratégia de posicionamento</li>
+                        <li>materiais para redes sociais</li>
+                        <li>revisões ilimitadas</li>
+                        <li>suporte prioritário</li>
+                        <li>entrega em 5 dias úteis</li>
+                    </ul>
+                    <button class="cta-button">escolher profissional</button>
+                </div>
+
+                <!-- Pacote Premium -->
+                <div class="pricing-card">
+                    <h3>premium</h3>
+                    <div class="price">R$ 12.500<span class="price-period">/mês</span></div>
+                    <ul class="features">
+                        <li>vídeos ilimitados</li>
+                        <li>produção cinematográfica 4K</li>
+                        <li>cobertura de 3 eventos/mês</li>
+                        <li>rebranding completo</li>
+                        <li>consultoria estratégica mensal</li>
+                        <li>branded content exclusivo</li>
+                        <li>campanhas publicitárias</li>
+                        <li>designer dedicado</li>
+                        <li>gestor de conta exclusivo</li>
+                        <li>entrega em 3 dias úteis</li>
+                    </ul>
+                    <button class="cta-button">solicitar proposta</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Por que escolher o Profissional -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>por que o pacote profissional é ideal?</h2>
+                <p>o equilíbrio perfeito entre custo e benefício</p>
+            </div>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="highlight-box" style="margin-bottom: 35px;">
+                    <h3>melhor custo-benefício</h3>
+                    <p>você paga 132% a mais que o essencial, mas recebe 300% mais valor em serviços, incluindo cobertura de eventos e estratégia completa de marca.</p>
+                </div>
+                <div class="highlight-box" style="margin-bottom: 35px;">
+                    <h3>crescimento acelerado</h3>
+                    <p>com 8 vídeos mensais e identidade visual completa, sua presença digital se fortalece rapidamente, gerando mais engajamento e conversões.</p>
+                </div>
+                <div class="highlight-box" style="margin-bottom: 35px;">
+                    <h3>estratégia profissional</h3>
+                    <p>inclui posicionamento de marca e suporte prioritário, essenciais para empresas que querem se destacar da concorrência.</p>
+                </div>
+                <div class="highlight-box">
+                    <h3>agilidade nas entregas</h3>
+                    <p>com entrega em 5 dias úteis e revisões ilimitadas, você tem velocidade e qualidade garantidas em todos os projetos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Contato -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>vamos começar?</h2>
+                <p>entre em contato e transforme sua comunicação</p>
+            </div>
+            <div class="contact-info">
+                <h3>fale conosco</h3>
+                <p>📧 lineonecompany@gmail.com</p>
+                <p>📱 (85) 99978-6966</p>
+                <p>📸 instagram.com/this.aurast</p>
+                <p style="margin-top: 40px; font-size: 1em; color: #ccc;">agende uma reunião sem compromisso e conheça nosso portfólio completo</p>
+            </div>
+            <div style="text-align: center; margin-top: 60px;">
+                <p style="font-size: 1.3em; color: #6c5ce7; font-weight: 700; letter-spacing: 1px;">condições especiais para fechamento em até 7 dias!</p>
+                <p style="margin-top: 20px; color: #555; font-size: 1.1em;">desconto de 15% no primeiro mês + material de divulgação gratuito</p>
+            </div>
+        </div>
+
+        <!-- Navegação -->
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">← anterior</button>
+            <div class="slide-indicator">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+                <span class="dot" onclick="currentSlide(5)"></span>
+            </div>
+            <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">próximo →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 1;
+        showSlide(currentSlideIndex);
+
+        function changeSlide(n) {
+            showSlide(currentSlideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlide(currentSlideIndex = n);
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (n > slides.length) currentSlideIndex = slides.length;
+            if (n < 1) currentSlideIndex = 1;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[currentSlideIndex - 1].classList.add('active');
+            dots[currentSlideIndex - 1].classList.add('active');
+
+            prevBtn.disabled = currentSlideIndex === 1;
+            nextBtn.disabled = currentSlideIndex === slides.length;
+        }
+
+        // Navegação por teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+    </script>
+</body>
+</html>
